@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChocoCraze | Premium Chocolates</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .feedback-section {
+            background-color: #fff;
+            padding: 40px 20px;
+            margin-top: 50px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .feedback-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-weight: 600; margin-bottom: 5px; color: #3E2723; }
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        .error-text { color: red; font-size: 0.8rem; display: none; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-chocolate"></i> ChocoCraze
+        </div>
+        <div class="nav-actions">
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-text">
+            <h1>The Art of Sweetness</h1>
+            <p>Handcrafted premium chocolates delivered to your door.</p>
+            <button onclick="scrollToShop()">Shop Now</button>
+        </div>
+    </header>
+
+    <div class="container" id="shop-section">
+        
+        <aside class="sidebar">
+            <div class="filter-box">
+                <h3>Filters <i class="fas fa-filter"></i></h3>
+                
+                <label>Price Range</label>
+                <div class="price-display">Max: ₹<span id="price-val">2000</span></div>
+                <input type="range" id="price-range" min="0" max="2000" value="2000" oninput="filterProducts()">
+                
+                <label style="margin-top: 20px;">Brands</label>
+                <select id="brand-select" onchange="filterProducts()">
+                    <option value="all">All Brands</option>
+                    <option value="Lindt">Lindt</option>
+                    <option value="Ferrero">Ferrero</option>
+                    <option value="Cadbury">Cadbury</option>
+                    <option value="Godiva">Godiva</option>
+                    <option value="Hershey">Hershey</option>
+                </select>
+            </div>
+        </aside>
+
+        <main id="product-grid" class="products-grid">
+            </main>
+    </div>
+
+    <section class="feedback-section">
+        <h2><i class="fas fa-comment-dots"></i> We Value Your Feedback</h2>
+        <div class="feedback-form">
+            <div class="input-group">
+                <label>Name</label>
+                <input type="text" id="f-name" placeholder="Your Name">
+                <p id="err-name" class="error-text">Name is required</p>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="f-email" placeholder="Your Email">
+                <p id="err-email" class="error-text">Valid email is required</p>
+            </div>
+            <div class="input-group">
+                <label>Message</label>
+                <textarea id="f-msg" rows="4" placeholder="Your experience..."></textarea>
+                <p id="err-msg" class="error-text">Message cannot be empty</p>
+            </div>
+            
+            <button onclick="saveFeedback()" style="background-color: #3E2723; color: #FFD700; width: 100%; padding: 12px; border: none; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 5px; transition: 0.3s;">
+                Submit & Save to Notepad
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 ChocoCraze. Made with 🍫 and ❤️.</p>
+    </footer>
+
+    <div id="cart-sidebar" class="cart-overlay">
+        <div class="cart-header">
+            <h3>My Cart</h3>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-body">
+            </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total Amount:</span>
+                <span id="total-price" style="color: #2e7d32; font-size: 1.2rem; font-weight: bold;">₹0</span>
+            </div>
+            <button onclick="checkout()" class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
